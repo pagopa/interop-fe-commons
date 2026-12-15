@@ -6,12 +6,9 @@ exports[`Breadcrumbs > should match the snapshot (localized) 1`] = `
     <nav>
       <ol>
         <li>
-          <a
-            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-159dm8u-MuiTypography-root-MuiLink-root"
-            href="/it/"
-          >
+          <span>
             home
-          </a>
+          </span>
         </li>
         <li
           aria-hidden="true"
@@ -50,12 +47,9 @@ exports[`Breadcrumbs > should match the snapshot 1`] = `
     <nav>
       <ol>
         <li>
-          <a
-            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-159dm8u-MuiTypography-root-MuiLink-root"
-            href="/"
-          >
+          <span>
             home
-          </a>
+          </span>
         </li>
         <li
           aria-hidden="true"

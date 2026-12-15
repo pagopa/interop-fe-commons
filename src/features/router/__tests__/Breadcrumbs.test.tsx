@@ -48,6 +48,28 @@ const renderLocalizedBreadcrumb = (startingRoute = '/it/page-1/test-id') => {
 }
 
 describe('Breadcrumbs', () => {
+  it('should have aria-current="page" on the last breadcrumb item only', () => {
+    const { container } = renderBreadcrumb()
+
+    // Should have exactly one element with aria-current="page"
+    expect(container.querySelectorAll('[aria-current="page"]')).toHaveLength(1)
+
+    // It should contain the last label "dynamic-page-1"
+    const lastItemWithAriaCurrent = container.querySelector('[aria-current="page"]')
+    expect(lastItemWithAriaCurrent).toHaveTextContent('dynamic-page-1')
+  })
+
+  it('should not have aria-current="page" on the first breadcrumb item (root)', () => {
+    const { getByText } = renderBreadcrumb()
+
+    // Find the first breadcrumb item (home)
+    const homeSpan = getByText('home')
+
+    // It should be a span without aria-current
+    expect(homeSpan.tagName).toBe('SPAN')
+    expect(homeSpan).not.toHaveAttribute('aria-current')
+  })
+
   it('should match the snapshot', () => {
     const { baseElement } = renderBreadcrumb()
     expect(baseElement).toMatchSnapshot()
@@ -67,10 +89,6 @@ describe('Breadcrumbs', () => {
     const user = userEvent.setup()
     await user.click(page1Link)
     expect(history.location.pathname).toEqual('/page-1')
-    const homeLink = getByRole('link', { name: 'home' })
-    expect(homeLink).toHaveAttribute('href', '/')
-    await user.click(homeLink)
-    expect(history.location.pathname).toEqual('/')
   })
 
   it('should navigate to the correct route when clicking on a breadcrumb link (localized)', async () => {
@@ -80,10 +98,6 @@ describe('Breadcrumbs', () => {
     const user = userEvent.setup()
     await user.click(page1Link)
     expect(history.location.pathname).toEqual('/it/page-1')
-    const homeLink = getByRole('link', { name: 'home' })
-    expect(homeLink).toHaveAttribute('href', '/it/')
-    await user.click(homeLink)
-    expect(history.location.pathname).toEqual('/it/')
   })
 
   it('should have the correct routeLabels type', () => {
@@ -101,13 +115,14 @@ describe('Breadcrumbs', () => {
         },
       ],
     })
-    const { getByRole } = renderRoutes(
+    const { getByRole, getByText } = renderRoutes(
       <Breadcrumbs routeLabels={routeLabels} parentQueryParamsStateKey="listQuery" />,
       reactRouterDOMRoutes,
       history
     )
 
-    expect(getByRole('link', { name: 'home' })).toHaveAttribute('href', '/')
+    // Home should be a non-clickable span
+    expect(getByText('home')).toBeInTheDocument()
     await userEvent.setup().click(getByRole('link', { name: 'page-1' }))
 
     expect(history.location.pathname).toBe('/page-1')

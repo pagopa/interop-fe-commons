@@ -70,6 +70,10 @@ export function generateBreadcrumbs<
     return (
       <MIBreadcrumbs sx={{ mb: 1 }}>
         {breadcrumbSegments.map(({ label, path }, i) => {
+          if (i === 0) {
+            return <span key={i}>{label}</span>
+          }
+
           if (i === breadcrumbSegments.length - 1) {
             return (
               <span key={i} aria-current="page">
